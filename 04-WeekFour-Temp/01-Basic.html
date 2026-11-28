@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -31,13 +31,15 @@
         --primary-800: #155e75;
         --primary-900: #164e63;
 
-        --shadow-1: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
-          0 1px 2px 0 rgba(0, 0, 0, 0.06);
-        --shadow-2: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-          0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        --shadow-3: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        --shadow-1:
+          0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        --shadow-2:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-3:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
           0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        --shadow-4: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        --shadow-4:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
           0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
         --transition: 0.3s ease-in-out all;
@@ -116,27 +118,27 @@
         Object.keys(obj).forEach((key) => {
           if (typeof obj[key] === "bigint") {
             // Convert BigInt to string
-            obj[key] = obj[key].toString()
+            obj[key] = obj[key].toString();
           } else if (typeof obj[key] === "object" && obj[key] !== null) {
             // Recursively convert nested objects
-            convertBigInts(obj[key])
+            convertBigInts(obj[key]);
           }
-        })
-        return obj
+        });
+        return obj;
       }
 
       function createTableFromObject(obj) {
         // Create a table to display the transaction details
-        let tableHTML = "<table>"
-        tableHTML += "<tr><th>Key</th><th>Value</th></tr>"
+        let tableHTML = "<table>";
+        tableHTML += "<tr><th>Key</th><th>Value</th></tr>";
 
         // Loop through the transaction fields and add them to the table
         for (const [key, value] of Object.entries(obj)) {
-          tableHTML += `<tr><td class="key">${key}</td><td>${value}</td></tr>`
+          tableHTML += `<tr><td class="key">${key}</td><td>${value}</td></tr>`;
         }
 
-        tableHTML += "</table>"
-        return tableHTML
+        tableHTML += "</table>";
+        return tableHTML;
       }
     </script>
 
@@ -150,12 +152,12 @@
             // Do something here
 
             document.getElementById("output").innerText =
-              "Accounts: " + accounts.join(", ")
+              "Accounts: " + accounts.join(", ");
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
 
       document
         .getElementById("getBalanceBtn")
@@ -164,12 +166,12 @@
             // Do something here
 
             document.getElementById("output").innerText =
-              "Balance: " + web3.utils.fromWei(balance, "ether") + " ETH"
+              "Balance: " + web3.utils.fromWei(balance, "ether") + " ETH";
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
 
       document
         .getElementById("sendTransactionBtn")
@@ -177,12 +179,12 @@
           try {
             // Do something here
 
-            document.getElementById("output").innerText = ""
+            document.getElementById("output").innerText = "";
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
 
       document
         .getElementById("getBlockBtn")
@@ -190,12 +192,12 @@
           try {
             // Do something here
 
-            document.getElementById("output").innerText = ""
+            document.getElementById("output").innerText = "";
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
 
       document
         .getElementById("getTransactionBtn")
@@ -203,12 +205,12 @@
           try {
             // Do something here
 
-            document.getElementById("output").innerText = ""
+            document.getElementById("output").innerText = "";
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
 
       document
         .getElementById("getGasPriceBtn")
@@ -217,12 +219,12 @@
             // Do something here
 
             document.getElementById("output").innerText =
-              "Gas Price: " + gasPrice
+              "Gas Price: " + gasPrice;
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
 
       document
         .getElementById("getChainIdBtn")
@@ -230,12 +232,13 @@
           try {
             // Do something here
 
-            document.getElementById("output").innerText = "Chain ID: " + chainId
+            document.getElementById("output").innerText =
+              "Chain ID: " + chainId;
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
 
       document
         .getElementById("getTransactionCountBtn")
@@ -244,12 +247,12 @@
             // Do something here
 
             document.getElementById("output").innerText =
-              "Transaction Count: " + txCount
+              "Transaction Count: " + txCount;
           } catch (error) {
             document.getElementById("output").innerText =
-              "Error: " + error.message
+              "Error: " + error.message;
           }
-        })
+        });
     </script>
   </body>
 </html>
