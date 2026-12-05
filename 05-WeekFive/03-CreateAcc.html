@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generate Ethereum Account</title>
+    <script src="../node_modules/web3.js-browser/build/web3.js"></script>
+  </head>
+  <body>
+    <h1>Generate and Save Ethereum Account With Local Storage</h1>
+    <button onclick="generateAccount()">Generate Account</button>
+
+    <h3>Generated Account:</h3>
+    <p id="accountAddress">Account Address:</p>
+    <p id="privateKey">Private Key:</p>
+
+    <script>
+      // 1. Connect to the local Ganache blockchain
+      const web3 = new Web3("http://127.0.0.1:7545");
+
+      function generateAccount() {
+        const account = web3.eth.accounts.create();
+        console.log(account);
+
+        const data = {
+          address: account.address,
+          privateKey: account.privateKey,
+        };
+
+        localStorage.setItem("accountData", JSON.stringify(data));
+
+        document.getElementById("accountAddress").innerText =
+          "Account Address: " + data.address;
+
+        document.getElementById("privateKey").innerText =
+          "Private Key: " + data.privateKey;
+      }
+
+      window.onload = () => {
+        // Do something here
+        const savedData = localStorage.getItem("accountData");
+        if (savedData) {
+          const data = JSON.parse(savedData);
+          document.getElementById("accountAddress").innerText =
+            "Account Address: " + data.address;
+          document.getElementById("privateKey").innerText =
+            "Private Key: " + data.privateKey;
+        }
+      };
+    </script>
+  </body>
+</html>
