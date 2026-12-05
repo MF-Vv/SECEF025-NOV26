@@ -16,5 +16,9 @@
   "bugs": {
     "url": "https://github.com/MF-Vv/SECEF025-NOV26/issues"
   },
-  "homepage": "https://github.com/MF-Vv/SECEF025-NOV26#readme"
+  "homepage": "https://github.com/MF-Vv/SECEF025-NOV26#readme",
+  "dependencies": {
+    "web3": "^4.10.0",
+    "web3.js-browser": "^0.2.0"
+  }
 }
