@@ -13,13 +13,23 @@
     <!-- Input Fields for Each Setter -->
     <div>
       <label>Set Uint:</label>
-      <input type="text" id="uintInput" placeholder="Enter uint value" />
+      <input
+        type="text"
+        id="uintInput"
+        placeholder="Enter uint value"
+        value="888"
+      />
       <button onclick="setStoredUint()">Set Uint</button>
     </div>
 
     <div>
       <label>Set Address:</label>
-      <input type="text" id="addressInput" placeholder="Enter address" />
+      <input
+        type="text"
+        id="addressInput"
+        placeholder="Enter address"
+        value="0x74F6a458C3A7D699f9Ddc0B548598E8620953A24"
+      />
       <button onclick="setStoredAddress()">Set Address</button>
     </div>
 
@@ -34,13 +44,23 @@
 
     <div>
       <label>Set String:</label>
-      <input type="text" id="stringInput" placeholder="Enter string" />
+      <input
+        type="text"
+        id="stringInput"
+        placeholder="Enter string"
+        value="Hello World"
+      />
       <button onclick="setStoredString()">Set String</button>
     </div>
 
     <div>
       <label>Set Mapping (Address & Value):</label>
-      <input type="text" id="mapAddressInput" placeholder="Enter address" />
+      <input
+        type="text"
+        id="mapAddressInput"
+        placeholder="Enter address"
+        value="0x42fD6aB381dbe08702E3a8293c702C2d8372fb8b"
+      />
       <select id="mapValueInput">
         <option value="true">True</option>
         <option value="false">False</option>
@@ -611,10 +631,15 @@
         // 1. Validate if the input value is a valid Ethereum address
 
         // 2. Send the transaction to the contract (contract method approach)
-
-        // 3. Listen for the transaction events
-
-        // 4. Display the status message when the transaction is sent
+        contract.methods
+          .setAddressMapping(address, value)
+          .send({ from: ownerAddress })
+          .on("transactionHash", (hash) => {
+            statusDiv.innerText = `Transaction sent!`;
+          })
+          .on("error", (error) => {
+            statusDiv.innerText = "Failed!";
+          });
       }
 
       // Function to send a transaction
@@ -627,8 +652,9 @@
         const mappingValue = mappingBoolInput.value;
 
         // Owner account (must match contract owner)
-        const ownerPrivateKey = "OWNER_PRIVATE_KEY";
-        const ownerPublicAddress = "OWNER_PUBLIC_ADDRESS";
+        const ownerPrivateKey =
+          "0x7c06fc99acadf387a7bac4e91b3228aa663b74291c08ac113450d5d8c63990c3";
+        const ownerPublicAddress = "0xA16080b58fD7A17666Ff0aD44CC5ffb883F38242";
 
         // 1. Prepare the transaction
         const tx = contract.methods.setAllData(
@@ -641,16 +667,33 @@
         );
 
         // 2. Estimate the gas required for the transaction
+        const gas = await tx.estimateGas({ from: ownerPublicAddress });
 
         // 3. Get the gas price
+        const gasPrice = await web3.eth.getGasPrice();
 
         // 4. Encode the ABI data
+        const data = tx.encodeABI();
+        const transaction = {
+          to: contract.options.address,
+          data,
+          gas: gas + 5000,
+          gasPrice,
+        };
 
         // 5. Sign and send the transaction
-
-        // 6. Listen for the transaction events
-
-        // 7. Display the status message when the transaction is sent
+        const signedTx = await web3.eth.accounts.signTransaction(
+          transaction,
+          ownerPrivateKey,
+        );
+        web3.eth
+          .sendSignedTransaction(signedTx.rawTransaction)
+          .on("transactionHash", (hash) => {
+            statusDiv.innerText = `Transaction sent!`;
+          })
+          .on("error", (error) => {
+            statusDiv.innerText = "Failed!";
+          });
       }
     </script>
   </body>
